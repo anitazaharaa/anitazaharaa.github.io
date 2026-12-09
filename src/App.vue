@@ -24,8 +24,8 @@ function send() {
   const body = encodeURIComponent(`${form.message}\n\n${form.name} (${form.email})`)
   window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
 }
-const chipTones = ['bg-sun', 'bg-sky', 'bg-pink']
-const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
+const chipTones = ['bg-sun/60', 'bg-sky/60', 'bg-pink/60']
+const expTones = ['bg-sun/60', 'bg-sky/60', 'bg-pink/60', 'bg-mint/60']
 </script>
 
 <template>
@@ -34,21 +34,21 @@ const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
     <!-- Hero: photo on a sunny blob with a sticker -->
     <section class="grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
       <div>
-        <p class="inline-block -rotate-2 rounded-full border-2 border-ink bg-pink px-4 py-1 font-extrabold">Hi there! 👋</p>
+        <p class="glass inline-block -rotate-2 rounded-full bg-pink/60 px-4 py-1 font-extrabold">Hi there! 👋</p>
         <h1 class="mt-5 text-6xl font-extrabold leading-[0.95] sm:text-7xl">I'm Anita Zahara</h1>
         <p class="mt-5 text-3xl font-extrabold">
           <span class="text-sky">{{ typed }}</span><span class="animate-pulse text-sky">|</span>
         </p>
         <p class="mt-4 max-w-md text-lg font-semibold text-muted">I build Android and web apps that are clear, fast, and fun to use.</p>
         <div class="mt-8 flex flex-wrap gap-4">
-          <a href="/cv/CV-Anita Zahara.pdf" target="_blank" class="btn bg-sun">Download CV</a>
-          <a href="#projects" class="btn bg-white">See my projects</a>
+          <a href="/cv/CV-Anita Zahara.pdf" target="_blank" class="btn bg-sun/60">Download CV</a>
+          <a href="#projects" class="btn bg-white/50">See my projects</a>
         </div>
       </div>
       <div class="relative mx-auto w-full max-w-md">
-        <div class="aspect-square w-full rounded-[42%_58%_55%_45%/50%_45%_55%_50%] border-2 border-ink bg-sun shadow-[6px_6px_0_0_#1F2A44]"></div>
+        <div class="aspect-square w-full rounded-[42%_58%_55%_45%/50%_45%_55%_50%] border border-white/70 bg-sun/60 shadow-xl"></div>
         <img src="/img/asset/anita.png" alt="Anita Zahara" class="absolute bottom-0 left-1/2 w-[90%] -translate-x-1/2" />
-        <span class="absolute right-0 top-6 rotate-6 rounded-2xl border-2 border-ink bg-mint px-4 py-2 font-extrabold shadow-[3px_3px_0_0_#1F2A44]">Kotlin + Compose</span>
+        <span class="glass absolute right-0 top-6 rotate-6 rounded-2xl bg-mint/60 px-4 py-2 font-extrabold">Kotlin + Compose</span>
       </div>
     </section>
 
@@ -72,14 +72,14 @@ const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
       <article class="card p-8">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h3 class="text-2xl font-bold">{{ experience.company }}</h3>
-          <p class="rounded-full border-2 border-ink bg-sun px-4 py-1 text-sm font-extrabold">{{ experience.period }}</p>
+          <p class="rounded-full border border-white/70 bg-sun/60 px-4 py-1 text-sm font-extrabold">{{ experience.period }}</p>
         </div>
         <p class="mt-1 font-bold text-muted">{{ experience.role }}</p>
         <p class="mt-5 font-semibold">{{ experience.summary }}</p>
         <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-          <li v-for="(s, i) in experience.systems" :key="s.name" :class="expTones[i % 4]" class="rounded-2xl border-2 border-ink p-5">
+          <li v-for="(s, i) in experience.systems" :key="s.name" :class="expTones[i % 4]" class="rounded-2xl border border-white/70 p-5 shadow-lg backdrop-blur-md">
             <h4 class="font-display text-lg font-bold">{{ s.name }}</h4>
-            <span class="mt-2 inline-block rounded-full border-2 border-ink bg-white px-3 py-0.5 text-xs font-extrabold">{{ s.tech }}</span>
+            <span class="mt-2 inline-block rounded-full border border-white/70 bg-white/50 px-3 py-0.5 text-xs font-extrabold">{{ s.tech }}</span>
             <a v-if="s.link" :href="s.link" target="_blank" rel="noopener" class="mt-3 block break-all font-bold underline">{{ s.link.replace('https://', '') }}</a>
           </li>
         </ul>
@@ -107,7 +107,7 @@ const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
       <SectionTitle title="Certificates" text="Courses I completed for Android and machine learning." />
       <div class="grid gap-6 sm:grid-cols-2">
         <figure v-for="c in certs" :key="c.title" class="card p-4">
-          <img :src="c.img" :alt="c.title" loading="lazy" class="w-full rounded-2xl border-2 border-ink" />
+          <img :src="c.img" :alt="c.title" loading="lazy" class="w-full rounded-2xl border border-white/70" />
           <figcaption class="mt-3 px-1 font-extrabold">{{ c.title }}</figcaption>
         </figure>
       </div>
@@ -115,10 +115,10 @@ const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
 
     <section id="publication" class="scroll-mt-24 py-16">
       <SectionTitle title="Publication" />
-      <article class="card bg-lilac p-8 sm:p-10">
+      <article class="card bg-lilac/50 p-8 sm:p-10">
         <h3 class="max-w-3xl text-2xl font-bold sm:text-3xl">{{ publication.title }}</h3>
         <p class="mt-3 max-w-3xl font-semibold">{{ publication.desc }}</p>
-        <a :href="publication.link" target="_blank" rel="noopener" class="btn mt-6 bg-white">Read the paper</a>
+        <a :href="publication.link" target="_blank" rel="noopener" class="btn mt-6 bg-white/50">Read the paper</a>
       </article>
     </section>
 
@@ -133,7 +133,7 @@ const expTones = ['bg-sun', 'bg-sky', 'bg-pink', 'bg-mint']
           <label class="block font-extrabold">Name <input v-model="form.name" required class="field" /></label>
           <label class="block font-extrabold">Email <input v-model="form.email" type="email" required class="field" /></label>
           <label class="block font-extrabold">Message <textarea v-model="form.message" required rows="4" class="field"></textarea></label>
-          <button class="btn bg-sun">Send message</button>
+          <button class="btn bg-sun/60">Send message</button>
         </form>
       </div>
     </section>
