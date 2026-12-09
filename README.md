@@ -7,7 +7,6 @@ Personal portfolio website of **Anita Zahara**, a Mobile & Web Developer.
 ## Sections
 
 - **About** – short introduction and education background
-- **Experience** – work at PT Home Well Indonesia (IT Staff, Sep 2025 – present)
 - **Projects** – selected web and mobile projects
 - **Skills** – languages and tools I use
 - **Certificates** – Dicoding Android and machine learning courses
