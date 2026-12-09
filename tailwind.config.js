@@ -1,38 +1,16 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ['index.html'],
-  darkMode: 'class',
+export default {
+  content: ['./index.html', './src/**/*.{vue,js}'],
   theme: {
-    fontFamily: {
-      poppins: ['Poppins'],
-    },
-    container: {
-      center: true,
-      padding: '16px',
-    },
     extend: {
-      animation: {
-        'gravity': 'gravity 8s linear infinite'
-      },
-      keyframes: {
-        gravity: {
-          '0%, 100%': {
-            transform: 'translateY(0)'
-          },
-          '50%': {
-            transform: 'translateY(-100px)'
-          },
-        },
-      },
       colors: {
-        primary: '#14b8a6',
-        secondary: '#64748b',
-        dark: '#0f172a'
+        bg: '#F4F9FF', ink: '#1F2A44', muted: '#5B6785',
+        sun: '#FFC93C', sky: '#4DA3FF', pink: '#FF7AA8', mint: '#3FD9A0', lilac: '#B7A1FF'
       },
-      screens: {
-        '2xl': '1320px',
-      },
-    },
-  },
-  plugins: [],
-};
+      fontFamily: {
+        display: ['"Baloo 2"', 'sans-serif'],
+        sans: ['Nunito', 'sans-serif']
+      }
+    }
+  }
+}
